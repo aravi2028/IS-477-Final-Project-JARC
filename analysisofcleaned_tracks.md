@@ -35,7 +35,8 @@ We used Spearman correlations, which are rank-based, because popularity and seve
 | valence | 0.002 | -0.007 |
 | key | 0.000 | -0.006 |
 
-![Q1 correlations](figures/q1_feature_correlations.png)
+<img width="597" height="396" alt="image" src="https://github.com/user-attachments/assets/29fa2a87-f844-4743-a6e5-9f90dea38c2f" />
+
 
 **Findings**
 
@@ -55,7 +56,8 @@ We compared nested feature sets using 5-fold cross-validated R² with two models
 | + release year (MusicBrainz) | 3,265 | 0.422 | 0.235 |
 | + Last.fm log listeners | 3,246 | **0.531** | 0.445 |
 
-![Q2 model R²](figures/q2_model_r2.png)
+<img width="583" height="408" alt="image" src="https://github.com/user-attachments/assets/5dfb97a0-c022-4b52-be88-2ea28f624e2b" />
+
 
 Adding release year means dropping tracks without a MusicBrainz date, so the sample shrinks. To check that this change in sample was not driving the results, we re-ran every feature set (random forest) on the same 3,248 tracks: 0.126 → 0.127 → 0.263 → 0.239 → 0.447. The conclusions do not change.
 
@@ -76,7 +78,7 @@ Adding release year means dropping tracks without a MusicBrainz date, so the sam
 | Spotify popularity vs. Last.fm listeners (popularity > 0) | **0.471** |
 | Last.fm listeners vs. Last.fm playcount | 0.990 |
 
-![Q3 Spotify vs Last.fm](figures/q3_spotify_vs_lastfm.png)
+<img width="593" height="435" alt="image" src="https://github.com/user-attachments/assets/b6e0fae7-ae3c-4ecb-b2c5-b1231dd60961" />
 
 **Findings**
 
