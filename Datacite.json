@@ -1,0 +1,61 @@
+{
+  "identifiers": [
+    {"identifier": "https://github.com/aravi2028/IS-477-Final-Project-JARC", "identifierType": "URL"}
+  ],
+  "alternateIdentifiers": [
+    {"alternateIdentifier": "https://github.com/aravi2028/IS-477-Final-Project-JARC", "alternateIdentifierType": "URL"},
+    {"alternateIdentifier": "IS477-FA26-JARC-cleaned-tracks-v1", "alternateIdentifierType": "Local"}
+  ],
+  "creators": [
+    {"name": "Ravikumar, Ankith", "nameType": "Personal", "givenName": "Ankith", "familyName": "Ravikumar", "affiliation": [{"name": "University of Illinois Urbana-Champaign"}]},
+    {"name": "Kare, Rohan", "nameType": "Personal", "givenName": "Rohan", "familyName": "Kare", "affiliation": [{"name": "University of Illinois Urbana-Champaign"}]},
+    {"name": "Chen, Kevin", "nameType": "Personal", "givenName": "Kevin", "familyName": "Chen", "affiliation": [{"name": "University of Illinois Urbana-Champaign"}]}
+  ],
+  "titles": [
+    {"title": "Decoding Hits: Spotify Audio Features, MusicBrainz, and Last.fm Popularity Data"}
+  ],
+  "publisher": {"name": "University of Illinois Urbana-Champaign"},
+  "publicationYear": "2026",
+  "types": {
+    "resourceTypeGeneral": "Dataset",
+    "resourceType": "Integrated music track dataset"
+  },
+  "subjects": [
+    {"subject": "Music"},
+    {"subject": "Music popularity"},
+    {"subject": "Audio features"},
+    {"subject": "Spotify"},
+    {"subject": "MusicBrainz"},
+    {"subject": "Last.fm"},
+    {"subject": "Data integration"},
+    {"subject": "Record linkage"},
+    {"subject": "Data curation"}
+  ],
+  "language": "en",
+  "version": "1.0",
+  "sizes": ["5,497 tracks", "46 variables"],
+  "formats": ["text/csv", "application/vnd.sqlite3"],
+    "rightsList": [
+    {"rights": "Creative Commons Attribution 4.0 International (team-created fields and documentation only)", "rightsUri": "https://creativecommons.org/licenses/by/4.0/", "rightsIdentifier": "CC-BY-4.0", "rightsIdentifierScheme": "SPDX"},
+    {"rights": "MusicBrainz core data: CC0 1.0 Universal", "rightsUri": "https://creativecommons.org/publicdomain/zero/1.0/", "rightsIdentifier": "CC0-1.0", "rightsIdentifierScheme": "SPDX"},
+    {"rights": "MusicBrainz supplementary data (search score): CC BY-NC-SA 3.0", "rightsUri": "https://creativecommons.org/licenses/by-nc-sa/3.0/", "rightsIdentifier": "CC-BY-NC-SA-3.0", "rightsIdentifierScheme": "SPDX"},
+    {"rights": "Last.fm data: Last.fm API Terms of Service (non-commercial, attribution, no sublicensing)", "rightsUri": "https://www.last.fm/api/tos"},
+    {"rights": "Spotify-derived data: Spotify Developer Terms (redistribution for personal use)", "rightsUri": "https://developer.spotify.com/terms"},
+    {"rights": "Code: MIT License", "rightsUri": "https://opensource.org/licenses/MIT", "rightsIdentifier": "MIT", "rightsIdentifierScheme": "SPDX"}
+  ],
+  "descriptions": [
+    {
+      "description": "A stratified sample of Spotify tracks (50 per genre, 113 genres) from the Hugging Face Spotify Tracks Dataset, linked to MusicBrainz recordings (release dates, MusicBrainz IDs, ISRCs) and Last.fm track data (listeners, play counts, tags). The cleaned table has 5,497 tracks and 46 variables, including Spotify popularity and audio features and a match-confidence flag for each source. Created to study whether audio features predict track popularity across genres.",
+      "descriptionType": "Abstract"
+    },
+    {
+      "description": "MusicBrainz Web Service v2 recording search (track title and first artist, one request per 1.5 s) and Last.fm track.getInfo with autocorrect, collected Nov 29 - Dec 1, 2026; integrated on Spotify track_id; deduplicated and cleaned. The full pipeline runs with Snakemake. See README.md and data_dictionary.md.",
+      "descriptionType": "Methods"
+    }
+  ],
+  "relatedIdentifiers": [
+    {"relatedIdentifier": "https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset", "relatedIdentifierType": "URL", "relationType": "IsDerivedFrom"},
+    {"relatedIdentifier": "https://musicbrainz.org/doc/MusicBrainz_API", "relatedIdentifierType": "URL", "relationType": "IsDerivedFrom"},
+    {"relatedIdentifier": "https://www.last.fm/api", "relatedIdentifierType": "URL", "relationType": "IsDerivedFrom"}
+  ]
+}
