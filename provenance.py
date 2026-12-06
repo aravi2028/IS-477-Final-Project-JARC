@@ -6,6 +6,7 @@ import sys
 import time
 import pandas as pd
 import requests
+import os
 
 files = ["huggingface_spotify.csv",
          "new_spotify_stratified_sample.csv",
@@ -13,10 +14,12 @@ files = ["huggingface_spotify.csv",
          "data/interim/lastfm_recordings.csv",
          "data/processed/integrated_tracks.csv",
          "data/processed/integrated.db",
-         "data/processed/cleaned_tracks.csv",
+         "data/processed/quality/post_integration_quality.csv",
          "data/processed/quality/match_rates_by_genre.csv",
          "data/processed/quality/missingness.csv",
-         "data/processed/quality/hand_check_sample.csv"]
+         "data/processed/quality/hand_check_sample.csv",
+         "data/processed/cleaned_tracks.csv"
+         ]
 
 git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output = True, text = True)
 info = {"generated": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -44,10 +47,14 @@ for log in glob.glob("logs/*.log"):
         lines = [line for line in f if line.strip()]
     if lines:
         info["collection_runs"][log] = {"first": lines[0][:24], "last": lines[-1][:24], "lines": len(lines)}
+missing = [path for path in files if not os.path.exists(path)]
+if missing:
+    sys.exit("provenance.py: these files don't exist yet:\n  " + "\n  ".join(missing))
+
 for path in files:
     with open(path, "rb") as f:
         content = f.read()
-    entry = {"sha256": hashlib.sha256(content).hexdigest(), "bytes":len(content)}
+    entry = {"sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)}
     if path.endswith(".csv"):
         entry["rows"] = len(pd.read_csv(path))
     info["files"][path] = entry

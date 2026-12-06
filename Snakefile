@@ -3,12 +3,17 @@ NB = "jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1
 rule all:
     input:
         "data/processed/cleaned_tracks.csv",
-        "data/processed/quality/match_rates_by_genre.csv",
+        "data/processed/quality/post_integration_quality.csv",
         "data/provenance.json"
 
 rule download_spotify:
     output: "huggingface_spotify.csv"
     shell: "python download_spotify.py"
+
+rule fetch_raw_api_data:
+    input: "fetch_raw_data.py"
+    output: "data/raw/download_complete.txt"
+    shell: "python fetch_raw_data.py"
 
 rule sample:
     input: "huggingface_spotify.csv", "sample_profiling.ipynb"
@@ -16,7 +21,7 @@ rule sample:
     shell: f"{NB} sample_profiling.ipynb"
 
 rule collect_musicbrainz:
-    input: "new_spotify_stratified_sample.csv", "new_musicbrainz_collection_script.ipynb"
+    input: "new_spotify_stratified_sample.csv", "new_musicbrainz_collection_script.ipynb", "data/raw/download_complete.txt"
     output: "data/raw/musicbrainz/collection_complete.txt"
     shell: f"{NB} new_musicbrainz_collection_script.ipynb"
 
@@ -26,7 +31,7 @@ rule parse_musicbrainz:
     shell: "python new_musicbrainz_parse.py"
 
 rule collect_lastfm:
-    input: "new_spotify_stratified_sample.csv", "new_lastfm_collection_script.ipynb", "lastfmapi_key.txt"
+    input: "new_spotify_stratified_sample.csv", "new_lastfm_collection_script.ipynb", "data/raw/download_complete.txt"
     output: "data/raw/lastfm/collection_complete.txt"
     shell: f"{NB} new_lastfm_collection_script.ipynb"
 
@@ -49,7 +54,8 @@ rule quality:
     output:
         "data/processed/quality/match_rates_by_genre.csv",
         "data/processed/quality/missingness.csv",
-        "data/processed/quality/hand_check_sample.csv"
+        "data/processed/quality/hand_check_sample.csv",
+        "data/processed/quality/post_integration_quality.csv"
     shell: f"{NB} quality_assessment.ipynb"
 
 rule clean:
@@ -61,6 +67,7 @@ rule provenance:
     input:
         "data/processed/cleaned_tracks.csv",
         "data/processed/quality/match_rates_by_genre.csv",
+        "data/processed/quality/post_integration_quality.csv",
         "provenance.py"
     output: "data/provenance.json"
     shell: "python provenance.py"

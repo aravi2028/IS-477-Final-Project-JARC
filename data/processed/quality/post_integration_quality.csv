@@ -1,0 +1,15 @@
+dimension,check,value
+accuracy,hand check of 20 Low + 20 Medium MusicBrainz matches,"{'version': 17, 'yes': 16, 'no': 6, 'unsure': 1}"
+accuracy,MusicBrainz length within 5 s of Spotify (matched),85.9%
+accuracy,Last.fm duration within 5 s of Spotify (where Last.fm has a duration),82.7%
+completeness,rows after integration (one per Spotify track_id),5650
+completeness,MusicBrainz High/Medium match,70.0%
+completeness,Last.fm found,98.4%
+completeness,linked in all three sources,69.6%
+completeness,genres under 50% MusicBrainz match,14
+consistency,duplicate track_id after the join,0
+consistency,artist MBID agrees between MusicBrainz and Last.fm (both present),92.4%
+consistency,same song + artist under different track_id (fixed in cleaning),153
+timeliness,release years of High/Medium matches,"1959-2026, median 2016"
+timeliness,High/Medium matches released 2020 or later,29.6%
+timeliness,API data collected,"MusicBrainz Nov 29-30, 2026; Last.fm Dec 1, 2026 (see logs/)"

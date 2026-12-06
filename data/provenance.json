@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06 12:03:31",
-  "git_commit": "a43744e3498af8164677766f76966a109c15e6e5",
+  "generated": "2026-12-06 15:03:41",
+  "git_commit": "5680f32888ae78e37987894678a8b9acf42ff5d0",
   "software": {
     "python": "3.11.7",
     "pandas": "2.1.4",
@@ -68,10 +68,10 @@
       "sha256": "d842cb7283a4677370cddfa682e7303027beb89e57f7a3403da6cc975d20d052",
       "bytes": 4743168
     },
-    "data/processed/cleaned_tracks.csv": {
-      "sha256": "44dc72512958764804405004d5434c6ae0630f12b270300d0d32662674faf643",
-      "bytes": 2471331,
-      "rows": 5497
+    "data/processed/quality/post_integration_quality.csv": {
+      "sha256": "772175bfd52c88dec38a2a09e370bd55b850d6d3f91d8fef354067235edb1562",
+      "bytes": 972,
+      "rows": 14
     },
     "data/processed/quality/match_rates_by_genre.csv": {
       "sha256": "f34f03509b6adbf72b77b455c26a8efcf77a0a39265c9bbc0b853d77fe7c5a8e",
@@ -87,6 +87,11 @@
       "sha256": "cd39f6cc25879bfe0f004478b90eb7ecc17f894d29a7a329652892986393f36b",
       "bytes": 9252,
       "rows": 40
+    },
+    "data/processed/cleaned_tracks.csv": {
+      "sha256": "44dc72512958764804405004d5434c6ae0630f12b270300d0d32662674faf643",
+      "bytes": 2471331,
+      "rows": 5497
     }
   }
 }
