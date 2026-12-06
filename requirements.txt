@@ -1,0 +1,6 @@
+numpy==1.26.3
+nbconvert==7.10.0
+ipykernel==6.25.0
+pandas==2.1.4
+requests==2.31.0
+snakemake==9.27.2
