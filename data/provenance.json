@@ -1,0 +1,92 @@
+{
+  "generated": "2026-12-06 12:03:31",
+  "git_commit": "a43744e3498af8164677766f76966a109c15e6e5",
+  "software": {
+    "python": "3.11.7",
+    "pandas": "2.1.4",
+    "requests": "2.31.0"
+  },
+  "sources": {
+    "spotify": {
+      "url": "https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset",
+      "file": "dataset.csv, saved as huggingface_spotify.csv"
+    },
+    "musicbrainz": {
+      "endpoint": "https://musicbrainz.org/ws/2/recording",
+      "query": "recording:<track name> AND artist:<first artist>, limit 5",
+      "rate_limit": "1.5 s between requests, up to 5 retries"
+    },
+    "lastfm": {
+      "endpoint": "https://ws.audioscrobbler.com/2.0/",
+      "method": "track.getInfo, autocorrect=1",
+      "rate_limit": "0.3 s between requests"
+    }
+  },
+  "raw_files": {
+    "musicbrainz": 5650,
+    "lastfm": 5650
+  },
+  "collection_runs": {
+    "logs/musicbrainz_collect.log": {
+      "first": "Sun Nov 29 19:10:56 2026",
+      "last": "Mon Nov 30 17:55:11 2026",
+      "lines": 5920
+    },
+    "logs/lastfm_collect.log": {
+      "first": "Tue Dec  1 17:00:52 2026",
+      "last": "Tue Dec  1 18:07:18 2026",
+      "lines": 5650
+    }
+  },
+  "files": {
+    "huggingface_spotify.csv": {
+      "sha256": "b202fa49909b2d5cef71a04b1d21243cfeb36414535f2ca9272aa646721177bd",
+      "bytes": 20118244,
+      "rows": 114000
+    },
+    "new_spotify_stratified_sample.csv": {
+      "sha256": "a611402682ad008beb48691f81fa270368cc6f4b774bec5953dea5a56d9eca56",
+      "bytes": 9203685,
+      "rows": 53942
+    },
+    "data/interim/musicbrainz_recordings.csv": {
+      "sha256": "01bc3bfcebb80f5eb3babd6b806f875a2ef9f7af2fe27286f219dedd5e3bebce",
+      "bytes": 1213204,
+      "rows": 5650
+    },
+    "data/interim/lastfm_recordings.csv": {
+      "sha256": "29c75e97b4eab6b0adedcdb5249fa331434e209997627597988462b54dbe18d8",
+      "bytes": 1594865,
+      "rows": 5650
+    },
+    "data/processed/integrated_tracks.csv": {
+      "sha256": "e7f01d927976656f0a801b5908ee65dc8b40cdee10a042b6d11c09bd0c39d838",
+      "bytes": 2191421,
+      "rows": 5650
+    },
+    "data/processed/integrated.db": {
+      "sha256": "d842cb7283a4677370cddfa682e7303027beb89e57f7a3403da6cc975d20d052",
+      "bytes": 4743168
+    },
+    "data/processed/cleaned_tracks.csv": {
+      "sha256": "44dc72512958764804405004d5434c6ae0630f12b270300d0d32662674faf643",
+      "bytes": 2471331,
+      "rows": 5497
+    },
+    "data/processed/quality/match_rates_by_genre.csv": {
+      "sha256": "f34f03509b6adbf72b77b455c26a8efcf77a0a39265c9bbc0b853d77fe7c5a8e",
+      "bytes": 2530,
+      "rows": 113
+    },
+    "data/processed/quality/missingness.csv": {
+      "sha256": "4d07f5b04c9f17902a33581020302a6fa3ef6d766dbafeedcdf1f3572c8fca6a",
+      "bytes": 310,
+      "rows": 14
+    },
+    "data/processed/quality/hand_check_sample.csv": {
+      "sha256": "cd39f6cc25879bfe0f004478b90eb7ecc17f894d29a7a329652892986393f36b",
+      "bytes": 9252,
+      "rows": 40
+    }
+  }
+}
