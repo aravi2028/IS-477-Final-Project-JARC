@@ -13,12 +13,14 @@ files = ["huggingface_spotify.csv",
          "data/interim/musicbrainz_recordings.csv",
          "data/interim/lastfm_recordings.csv",
          "data/processed/integrated_tracks.csv",
+         "data/processed/quality/pre_integration_quality.csv",
          "data/processed/integrated.db",
          "data/processed/quality/post_integration_quality.csv",
          "data/processed/quality/match_rates_by_genre.csv",
          "data/processed/quality/missingness.csv",
          "data/processed/quality/hand_check_sample.csv",
-         "data/processed/cleaned_tracks.csv"
+         "data/processed/cleaned_tracks.csv",
+         "results/analysis_results.json"
          ]
 
 git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output = True, text = True)

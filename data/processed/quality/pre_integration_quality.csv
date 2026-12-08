@@ -1,0 +1,35 @@
+source,dimension,check,value
+spotify,accuracy,audio features (0-1 scale) outside 0-1,0
+spotify,accuracy,popularity outside 0-100,0
+spotify,accuracy,tempo = 0 (impossible),9
+spotify,accuracy,time_signature = 0 (impossible),10
+spotify,completeness,rows,5650
+spotify,completeness,cells missing,0
+spotify,completeness,genres with all 50 tracks,113
+spotify,completeness,popularity = 0,703
+spotify,consistency,duplicate track_id,0
+spotify,consistency,same track_name + artists under different track_id,153
+spotify,consistency,track_id not 22 characters,0
+spotify,timeliness,date of popularity scores,not stated by the Hugging Face dataset; popularity is a snapshot from its creator's collection
+musicbrainz,accuracy,best match has score 100 (of matched),100.0%
+musicbrainz,accuracy,length within 5 s of Spotify (of matched with a length),85.9%
+musicbrainz,accuracy,match confidence counts,"{'High': 3768, 'no_match': 1276, 'Low': 418, 'Medium': 188}"
+musicbrainz,completeness,tracks with at least one candidate,77.4%
+musicbrainz,completeness,matched tracks with a release date,96.2%
+musicbrainz,completeness,matched tracks with an ISRC,48.4%
+musicbrainz,consistency,recording_mbid not a valid UUID,0
+musicbrainz,consistency,release date precision,"{'day': 3321, 'year': 807, 'month': 80}"
+musicbrainz,consistency,release year before 1900 or after 2026,0
+musicbrainz,timeliness,release years covered,1959-2026
+lastfm,accuracy,returned artist equals Spotify first artist (of found),97.7%
+lastfm,accuracy,playcount lower than listeners (impossible),0
+lastfm,completeness,tracks found,98.4%
+lastfm,completeness,found tracks with top tags,4.8%
+lastfm,completeness,found tracks with a track MBID,57.7%
+lastfm,consistency,duplicate track_id,0
+lastfm,consistency,listeners or playcount negative,0
+musicbrainz,timeliness,collected (first - last request in log),Sun Nov 29 19:10:56 2026 - Mon Nov 30 17:55:11 2026
+lastfm,timeliness,collected (first - last request in log),Tue Dec  1 17:00:52 2026 - Tue Dec  1 18:07:18 2026
+integration,feasibility,Spotify track_ids found in MusicBrainz table,100.0%
+integration,feasibility,Spotify track_ids found in Last.fm table,100.0%
+integration,feasibility,tracks where MusicBrainz and Last.fm give the same artist MBID,3693

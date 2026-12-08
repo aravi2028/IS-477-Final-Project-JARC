@@ -1,10 +1,12 @@
 import pandas as pd, numpy as np, json, re
+import os
+os.makedirs("results", exist_ok=True); os.makedirs("figures", exist_ok=True)
 from scipy.stats import spearmanr
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import cross_val_score, KFold
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-d=pd.read_csv('/mnt/user-data/uploads/338b6172-cleaned_tracks.csv')
+d=pd.read_csv('data/processed/cleaned_tracks.csv')
 R={}
 F=['danceability','energy','loudness','speechiness','acousticness','instrumentalness','liveness','valence','tempo','duration_s','mode','key']
 R['n']=len(d); R['genres']=d.track_genre.nunique()
@@ -89,12 +91,12 @@ bg=A2.groupby('track_genre').agg(n=('partial','size'),agree=('partial','mean')).
 R['q4_bg_low']=bg.head(5).round(2).reset_index().to_dict('records'); R['q4_bg_high']=bg.tail(5).round(2).reset_index().to_dict('records')
 tg=pd.Series([t for s in T.top_tags for t in s.split('|')]).value_counts().head(10); R['q4_toptags']=tg.to_dict()
 R['q4_pop']=round(T.popularity.mean(),1); R['q4_lst']=int(T.listeners.median()); R['all_lst']=int(L.listeners.median())
-json.dump(R,open('/home/claude/analysis/results.json','w'),indent=1,default=str)
+json.dump(R,open('results/analysis_results.json','w'),indent=1,default=str)
 # figures
 fig,ax=plt.subplots(figsize=(7,4.5)); cc=c.sort_values('rho_nonzero')
 ax.barh(cc.feature,cc.rho_nonzero,color=['#c0504d' if v<0 else '#4f81bd' for v in cc.rho_nonzero]); ax.axvline(0,color='k',lw=.8)
-ax.set_xlabel('Spearman correlation with Spotify popularity (popularity > 0)'); ax.set_title('Q1: Audio features vs. popularity'); plt.tight_layout(); plt.savefig('/home/claude/analysis/figures/q1_feature_correlations.png',dpi=150)
+ax.set_xlabel('Spearman correlation with Spotify popularity (popularity > 0)'); ax.set_title('Q1: Audio features vs. popularity'); plt.tight_layout(); plt.savefig('figures/q1_feature_correlations.png',dpi=150)
 fig,ax=plt.subplots(figsize=(6.5,4.5)); ax.scatter(L.popularity,L.log_listeners,s=4,alpha=.25,color='#4f81bd')
-ax.set_xlabel('Spotify popularity (0–100)'); ax.set_ylabel('log10 Last.fm listeners'); ax.set_title(f'Q3: Spotify vs. Last.fm (Spearman ρ = {R["q3_all"]})'); plt.tight_layout(); plt.savefig('/home/claude/analysis/figures/q3_spotify_vs_lastfm.png',dpi=150)
+ax.set_xlabel('Spotify popularity (0–100)'); ax.set_ylabel('log10 Last.fm listeners'); ax.set_title(f'Q3: Spotify vs. Last.fm (Spearman ρ = {R["q3_all"]})'); plt.tight_layout(); plt.savefig('figures/q3_spotify_vs_lastfm.png',dpi=150)
 fig,ax=plt.subplots(figsize=(7,4)); labels=[x[0] for x in q2]; ax.bar(range(len(q2)),[x[2] for x in q2],.38,label='Linear regression'); ax.bar(np.arange(len(q2))+.38,[x[3] for x in q2],.38,label='Random forest')
-ax.set_xticks(np.arange(len(q2))+.19); ax.set_xticklabels(labels,rotation=20,ha='right',fontsize=8); ax.set_ylabel('5-fold CV R²'); ax.set_title('Q2: How much popularity variance each feature set explains'); ax.legend(); plt.tight_layout(); plt.savefig('/home/claude/analysis/figures/q2_model_r2.png',dpi=150)
+ax.set_xticks(np.arange(len(q2))+.19); ax.set_xticklabels(labels,rotation=20,ha='right',fontsize=8); ax.set_ylabel('5-fold CV R²'); ax.set_title('Q2: How much popularity variance each feature set explains'); ax.legend(); plt.tight_layout(); plt.savefig('figures/q2_model_r2.png',dpi=150)

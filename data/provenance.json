@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06 15:03:41",
-  "git_commit": "5680f32888ae78e37987894678a8b9acf42ff5d0",
+  "generated": "2026-12-07 20:46:44",
+  "git_commit": "e4a4cf8daf0e16349a91adfce29b493c1be06a69",
   "software": {
     "python": "3.11.7",
     "pandas": "2.1.4",
@@ -64,6 +64,11 @@
       "bytes": 2191421,
       "rows": 5650
     },
+    "data/processed/quality/pre_integration_quality.csv": {
+      "sha256": "d1191b364aaa171d0b0cdb5afdd0427cb8a55a9ec63640fef5073bfaeea50d32",
+      "bytes": 2248,
+      "rows": 34
+    },
     "data/processed/integrated.db": {
       "sha256": "d842cb7283a4677370cddfa682e7303027beb89e57f7a3403da6cc975d20d052",
       "bytes": 4743168
@@ -92,6 +97,10 @@
       "sha256": "44dc72512958764804405004d5434c6ae0630f12b270300d0d32662674faf643",
       "bytes": 2471331,
       "rows": 5497
+    },
+    "results/analysis_results.json": {
+      "sha256": "93d8b24aa4204eee6d042a4d3a227d7f7d810f9259f5ca73386540a347993bff",
+      "bytes": 8511
     }
   }
 }

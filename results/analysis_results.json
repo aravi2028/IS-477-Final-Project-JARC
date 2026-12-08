@@ -1,0 +1,565 @@
+{
+ "n": 5497,
+ "genres": 113,
+ "zero": 580,
+ "corr": [
+  {
+   "feature": "instrumentalness",
+   "rho_all": -0.131,
+   "rho_nonzero": -0.18
+  },
+  {
+   "feature": "energy",
+   "rho_all": -0.023,
+   "rho_nonzero": -0.082
+  },
+  {
+   "feature": "loudness",
+   "rho_all": 0.069,
+   "rho_nonzero": 0.073
+  },
+  {
+   "feature": "speechiness",
+   "rho_all": -0.042,
+   "rho_nonzero": -0.07
+  },
+  {
+   "feature": "danceability",
+   "rho_all": 0.066,
+   "rho_nonzero": 0.069
+  },
+  {
+   "feature": "liveness",
+   "rho_all": -0.022,
+   "rho_nonzero": -0.062
+  },
+  {
+   "feature": "acousticness",
+   "rho_all": 0.006,
+   "rho_nonzero": 0.057
+  },
+  {
+   "feature": "duration_s",
+   "rho_all": -0.003,
+   "rho_nonzero": -0.042
+  },
+  {
+   "feature": "tempo",
+   "rho_all": -0.009,
+   "rho_nonzero": -0.034
+  },
+  {
+   "feature": "mode",
+   "rho_all": -0.029,
+   "rho_nonzero": -0.01
+  },
+  {
+   "feature": "valence",
+   "rho_all": 0.002,
+   "rho_nonzero": -0.007
+  },
+  {
+   "feature": "key",
+   "rho_all": -0.0,
+   "rho_nonzero": -0.006
+  }
+ ],
+ "inter": [
+  [
+   "const",
+   38.37,
+   129.41
+  ],
+  [
+   "energy",
+   -5.18,
+   -10.53
+  ],
+  [
+   "valence",
+   -0.14,
+   -0.5
+  ],
+  [
+   "acousticness",
+   -1.58,
+   -4.15
+  ],
+  [
+   "loudness",
+   5.5,
+   11.33
+  ],
+  [
+   "energy_x_valence",
+   1.05,
+   3.75
+  ],
+  [
+   "acoustic_x_loud",
+   -0.73,
+   -2.83
+  ]
+ ],
+ "inter_r2": 0.0342,
+ "genre_sign": {
+  "danceability": {
+   "pos": 20,
+   "neg": 8,
+   "tot": 101
+  },
+  "energy": {
+   "pos": 14,
+   "neg": 19,
+   "tot": 101
+  },
+  "acousticness": {
+   "pos": 13,
+   "neg": 12,
+   "tot": 101
+  },
+  "loudness": {
+   "pos": 22,
+   "neg": 11,
+   "tot": 101
+  }
+ },
+ "genre_top": [
+  {
+   "genre": "pop",
+   "n": 37,
+   "mean_pop": 61.8,
+   "danceability": 0.0,
+   "energy": -0.0,
+   "acousticness": -0.2,
+   "loudness": 0.16
+  },
+  {
+   "genre": "k-pop",
+   "n": 50,
+   "mean_pop": 60.2,
+   "danceability": 0.21,
+   "energy": 0.39,
+   "acousticness": -0.65,
+   "loudness": 0.63
+  },
+  {
+   "genre": "pop-film",
+   "n": 50,
+   "mean_pop": 59.8,
+   "danceability": -0.0,
+   "energy": -0.15,
+   "acousticness": 0.18,
+   "loudness": 0.18
+  },
+  {
+   "genre": "alt-rock",
+   "n": 32,
+   "mean_pop": 59.7,
+   "danceability": -0.26,
+   "energy": 0.25,
+   "acousticness": -0.23,
+   "loudness": -0.1
+  },
+  {
+   "genre": "latino",
+   "n": 46,
+   "mean_pop": 59.6,
+   "danceability": 0.33,
+   "energy": 0.01,
+   "acousticness": -0.06,
+   "loudness": 0.45
+  },
+  {
+   "genre": "hip-hop",
+   "n": 39,
+   "mean_pop": 59.3,
+   "danceability": 0.08,
+   "energy": -0.08,
+   "acousticness": -0.07,
+   "loudness": -0.14
+  },
+  {
+   "genre": "chill",
+   "n": 46,
+   "mean_pop": 57.7,
+   "danceability": -0.18,
+   "energy": 0.45,
+   "acousticness": -0.13,
+   "loudness": 0.43
+  },
+  {
+   "genre": "indie-pop",
+   "n": 30,
+   "mean_pop": 56.9,
+   "danceability": -0.01,
+   "energy": 0.24,
+   "acousticness": -0.1,
+   "loudness": 0.27
+  }
+ ],
+ "genre_bot": [
+  {
+   "genre": "detroit-techno",
+   "n": 50,
+   "mean_pop": 10.1,
+   "danceability": -0.19,
+   "energy": -0.16,
+   "acousticness": 0.11,
+   "loudness": -0.19
+  },
+  {
+   "genre": "chicago-house",
+   "n": 50,
+   "mean_pop": 11.1,
+   "danceability": -0.18,
+   "energy": -0.29,
+   "acousticness": 0.11,
+   "loudness": -0.14
+  },
+  {
+   "genre": "grindcore",
+   "n": 50,
+   "mean_pop": 13.9,
+   "danceability": -0.08,
+   "energy": 0.0,
+   "acousticness": 0.0,
+   "loudness": -0.03
+  },
+  {
+   "genre": "kids",
+   "n": 45,
+   "mean_pop": 14.6,
+   "danceability": -0.16,
+   "energy": -0.13,
+   "acousticness": 0.16,
+   "loudness": 0.09
+  },
+  {
+   "genre": "idm",
+   "n": 50,
+   "mean_pop": 14.8,
+   "danceability": 0.35,
+   "energy": 0.09,
+   "acousticness": -0.0,
+   "loudness": 0.07
+  }
+ ],
+ "genre_dance_ex": [
+  {
+   "genre": "hard-rock",
+   "n": 46,
+   "danceability": -0.57
+  },
+  {
+   "genre": "blues",
+   "n": 33,
+   "danceability": -0.38
+  },
+  {
+   "genre": "dub",
+   "n": 45,
+   "danceability": -0.29
+  },
+  {
+   "genre": "idm",
+   "n": 50,
+   "danceability": 0.35
+  },
+  {
+   "genre": "edm",
+   "n": 32,
+   "danceability": 0.37
+  },
+  {
+   "genre": "hardcore",
+   "n": 45,
+   "danceability": 0.6
+  }
+ ],
+ "q2": [
+  [
+   "Audio features only",
+   4908,
+   0.062,
+   0.118
+  ],
+  [
+   "+ explicit",
+   4908,
+   0.07,
+   0.122
+  ],
+  [
+   "+ genre",
+   4908,
+   0.431,
+   0.31
+  ],
+  [
+   "+ release year (MusicBrainz)",
+   3265,
+   0.422,
+   0.235
+  ],
+  [
+   "+ Last.fm log listeners",
+   3246,
+   0.531,
+   0.445
+  ]
+ ],
+ "q2_same": [
+  [
+   "Audio features only",
+   0.126
+  ],
+  [
+   "+ explicit",
+   0.127
+  ],
+  [
+   "+ genre",
+   0.263
+  ],
+  [
+   "+ release year (MusicBrainz)",
+   0.239
+  ],
+  [
+   "+ Last.fm log listeners",
+   0.447
+  ]
+ ],
+ "q2_same_n": 3248,
+ "imp": {
+  "instrumentalness": 0.116,
+  "acousticness": 0.11,
+  "duration_s": 0.102,
+  "energy": 0.1,
+  "loudness": 0.099,
+  "valence": 0.095,
+  "danceability": 0.086,
+  "speechiness": 0.084,
+  "liveness": 0.082,
+  "tempo": 0.076,
+  "key": 0.037,
+  "mode": 0.01
+ },
+ "q3_all": 0.345,
+ "q3_play": 0.376,
+ "q3_nz": 0.471,
+ "q3_lp": 0.99,
+ "q3_n": 5407,
+ "q3_zero_med": 13829,
+ "q3_nz_med": 5594,
+ "q3_low": [
+  {
+   "genre": "brazil",
+   "n": 50,
+   "rho": -0.23
+  },
+  {
+   "genre": "party",
+   "n": 48,
+   "rho": -0.16
+  },
+  {
+   "genre": "ska",
+   "n": 48,
+   "rho": -0.05
+  },
+  {
+   "genre": "pop",
+   "n": 42,
+   "rho": -0.01
+  },
+  {
+   "genre": "pagode",
+   "n": 48,
+   "rho": -0.01
+  }
+ ],
+ "q3_high": [
+  {
+   "genre": "reggaeton",
+   "n": 49,
+   "rho": 0.74
+  },
+  {
+   "genre": "minimal-techno",
+   "n": 48,
+   "rho": 0.74
+  },
+  {
+   "genre": "k-pop",
+   "n": 49,
+   "rho": 0.76
+  },
+  {
+   "genre": "garage",
+   "n": 50,
+   "rho": 0.77
+  },
+  {
+   "genre": "study",
+   "n": 49,
+   "rho": 0.82
+  }
+ ],
+ "q3_med": 0.35,
+ "q3_mbconf": {
+  "false": 0.46,
+  "true": 0.33
+ },
+ "q3_spot_hi": [
+  {
+   "track_name": "Saibo - Lofi Flip",
+   "artists": "VIBIE",
+   "track_genre": "indian",
+   "popularity": 72,
+   "listeners": 10.0
+  },
+  {
+   "track_name": "Aashiqui Aa Gayi(From \"Radhe Shyam\")",
+   "artists": "Mithoon;Arijit Singh",
+   "track_genre": "pop-film",
+   "popularity": 67,
+   "listeners": 3.0
+  },
+  {
+   "track_name": "\u8a23\u611b (\u5287\u96c6\u300a\u84bc\u862d\u8a23\u300b\u7247\u982d\u66f2)",
+   "artists": "\u8a79\u96ef\u5a77",
+   "track_genre": "singer-songwriter",
+   "popularity": 69,
+   "listeners": 12.0
+  },
+  {
+   "track_name": "Vikram - Title Track",
+   "artists": "Anirudh Ravichander",
+   "track_genre": "hip-hop",
+   "popularity": 74,
+   "listeners": 40.0
+  },
+  {
+   "track_name": "Kiss My (Uh Oh)",
+   "artists": "Anne-Marie;Little Mix",
+   "track_genre": "house",
+   "popularity": 71,
+   "listeners": 29.0
+  }
+ ],
+ "q3_lfm_hi": [
+  {
+   "track_name": "Zombie",
+   "artists": "The Cranberries",
+   "track_genre": "rock",
+   "popularity": 1,
+   "listeners": 2573625.0
+  },
+  {
+   "track_name": "You Give Love A Bad Name",
+   "artists": "Bon Jovi",
+   "track_genre": "metal",
+   "popularity": 1,
+   "listeners": 1885571.0
+  },
+  {
+   "track_name": "Rockin' Around The Christmas Tree",
+   "artists": "Brenda Lee",
+   "track_genre": "rockabilly",
+   "popularity": 1,
+   "listeners": 1771050.0
+  },
+  {
+   "track_name": "Born This Way",
+   "artists": "Lady Gaga",
+   "track_genre": "dance",
+   "popularity": 1,
+   "listeners": 1649287.0
+  },
+  {
+   "track_name": "Bad Moon Rising - Remastered 1985",
+   "artists": "Creedence Clearwater Revival",
+   "track_genre": "rock",
+   "popularity": 1,
+   "listeners": 1602819.0
+  }
+ ],
+ "q4_n": 231,
+ "q4": {
+  "exact": 48.9,
+  "partial": 65.8,
+  "top1": 18.2
+ },
+ "q4_genres": 49,
+ "q4_bg_low": [
+  {
+   "track_genre": "garage",
+   "n": 5,
+   "agree": 0.2
+  },
+  {
+   "track_genre": "emo",
+   "n": 8,
+   "agree": 0.38
+  },
+  {
+   "track_genre": "dance",
+   "n": 14,
+   "agree": 0.43
+  },
+  {
+   "track_genre": "soul",
+   "n": 7,
+   "agree": 0.43
+  },
+  {
+   "track_genre": "grunge",
+   "n": 12,
+   "agree": 0.58
+  }
+ ],
+ "q4_bg_high": [
+  {
+   "track_genre": "indie",
+   "n": 8,
+   "agree": 0.88
+  },
+  {
+   "track_genre": "indie-pop",
+   "n": 9,
+   "agree": 0.89
+  },
+  {
+   "track_genre": "punk",
+   "n": 10,
+   "agree": 0.9
+  },
+  {
+   "track_genre": "k-pop",
+   "n": 10,
+   "agree": 1.0
+  },
+  {
+   "track_genre": "synth-pop",
+   "n": 6,
+   "agree": 1.0
+  }
+ ],
+ "q4_toptags": {
+  "rock": 91,
+  "pop": 77,
+  "alternative": 45,
+  "alternative rock": 36,
+  "indie": 26,
+  "electronic": 22,
+  "metal": 20,
+  "indie rock": 18,
+  "dance": 18,
+  "female vocalists": 17
+ },
+ "q4_pop": 51.5,
+ "q4_lst": 1032938,
+ "all_lst": 5948
+}

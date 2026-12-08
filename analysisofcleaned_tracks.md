@@ -4,15 +4,15 @@ This section covers the analysis of `data/processed/cleaned_tracks.csv`. It answ
 
 ## Data used
 
-| Item | Value |
-| --- | --- |
-| Tracks (unique `track_id`) | 5,497 |
-| Genres | 113 |
+| Item                                            | Value         |
+| ----------------------------------------------- | ------------- |
+| Tracks (unique `track_id`)                    | 5,497         |
+| Genres                                          | 113           |
 | Matched to MusicBrainz (High/Medium confidence) | 3,812 (69.3%) |
-| Matched to Last.fm | 5,407 (98.4%) |
-| Linked across all three sources | 3,790 (68.9%) |
-| Tracks with Spotify popularity = 0 | 580 (10.6%) |
-| Tracks with Last.fm top tags | 231 (4.2%) |
+| Matched to Last.fm                              | 5,407 (98.4%) |
+| Linked across all three sources                 | 3,790 (68.9%) |
+| Tracks with Spotify popularity = 0              | 580 (10.6%)   |
+| Tracks with Last.fm top tags                    | 231 (4.2%)    |
 
 **Popularity = 0.** We flagged 580 tracks with a popularity of 0 (`popularity_zero`). These tracks are not unpopular songs. Their median Last.fm listener count is **13,829**, compared with **5,594** for tracks with popularity above 0. Several are well-known songs, such as "Zombie" by The Cranberries and "Born This Way" by Lady Gaga. The most likely cause is that the Spotify score belongs to one specific `track_id`, so a compilation or re-release copy of a hit can score near 0 while the main version gets the plays. For this reason, the correlations and models in Q1 and Q2 use only tracks with popularity > 0 (n = 4,917). Q3 reports results both with and without them.
 
@@ -20,23 +20,22 @@ This section covers the analysis of `data/processed/cleaned_tracks.csv`. It answ
 
 We used Spearman correlations, which are rank-based, because popularity and several features (instrumentalness, speechiness, liveness) are skewed.
 
-| Feature | ρ (all tracks) | ρ (popularity > 0) |
-| --- | --- | --- |
-| instrumentalness | -0.131 | **-0.180** |
-| energy | -0.023 | -0.082 |
-| loudness | 0.069 | 0.073 |
-| speechiness | -0.042 | -0.070 |
-| danceability | 0.066 | 0.069 |
-| liveness | -0.022 | -0.062 |
-| acousticness | 0.006 | 0.057 |
-| duration (s) | -0.003 | -0.042 |
-| tempo | -0.009 | -0.034 |
-| mode | -0.029 | -0.010 |
-| valence | 0.002 | -0.007 |
-| key | 0.000 | -0.006 |
+| Feature          | ρ (all tracks) | ρ (popularity > 0) |
+| ---------------- | --------------- | ------------------- |
+| instrumentalness | -0.131          | **-0.180**    |
+| energy           | -0.023          | -0.082              |
+| loudness         | 0.069           | 0.073               |
+| speechiness      | -0.042          | -0.070              |
+| danceability     | 0.066           | 0.069               |
+| liveness         | -0.022          | -0.062              |
+| acousticness     | 0.006           | 0.057               |
+| duration (s)     | -0.003          | -0.042              |
+| tempo            | -0.009          | -0.034              |
+| mode             | -0.029          | -0.010              |
+| valence          | 0.002           | -0.007              |
+| key              | 0.000           | -0.006              |
 
-<img width="597" height="396" alt="image" src="https://github.com/user-attachments/assets/29fa2a87-f844-4743-a6e5-9f90dea38c2f" />
-
+<img alt="image" src="figures/q1_feature_correlations.png" width="597" height="396">
 
 **Findings**
 
@@ -48,16 +47,15 @@ We used Spearman correlations, which are rank-based, because popularity and seve
 
 We compared nested feature sets using 5-fold cross-validated R² with two models: linear regression and a random forest (300 trees, minimum 5 samples per leaf). All runs use tracks with popularity > 0.
 
-| Feature set | n | Linear R² | Random forest R² |
-| --- | --- | --- | --- |
-| Audio features only | 4,908 | 0.062 | 0.118 |
-| + explicit | 4,908 | 0.070 | 0.122 |
-| + genre (one-hot) | 4,908 | **0.431** | 0.310 |
-| + release year (MusicBrainz) | 3,265 | 0.422 | 0.235 |
-| + Last.fm log listeners | 3,246 | **0.531** | 0.445 |
+| Feature set                  | n     | Linear R²      | Random forest R² |
+| ---------------------------- | ----- | --------------- | ----------------- |
+| Audio features only          | 4,908 | 0.062           | 0.118             |
+| + explicit                   | 4,908 | 0.070           | 0.122             |
+| + genre (one-hot)            | 4,908 | **0.431** | 0.310             |
+| + release year (MusicBrainz) | 3,265 | 0.422           | 0.235             |
+| + Last.fm log listeners      | 3,246 | **0.531** | 0.445             |
 
-<img width="583" height="408" alt="image" src="https://github.com/user-attachments/assets/5dfb97a0-c022-4b52-be88-2ea28f624e2b" />
-
+<img alt="image" src="figures/q2_model_r2.png" width="583" height="408">
 
 Adding release year means dropping tracks without a MusicBrainz date, so the sample shrinks. To check that this change in sample was not driving the results, we re-ran every feature set (random forest) on the same 3,248 tracks: 0.126 → 0.127 → 0.263 → 0.239 → 0.447. The conclusions do not change.
 
@@ -71,14 +69,14 @@ Adding release year means dropping tracks without a MusicBrainz date, so the sam
 
 ## Q3: Does Spotify popularity agree with Last.fm?
 
-| Comparison (n = 5,407 matched tracks) | Spearman ρ |
-| --- | --- |
-| Spotify popularity vs. Last.fm listeners (all) | 0.345 |
-| Spotify popularity vs. Last.fm playcount (all) | 0.376 |
+| Comparison (n = 5,407 matched tracks)                     | Spearman ρ     |
+| --------------------------------------------------------- | --------------- |
+| Spotify popularity vs. Last.fm listeners (all)            | 0.345           |
+| Spotify popularity vs. Last.fm playcount (all)            | 0.376           |
 | Spotify popularity vs. Last.fm listeners (popularity > 0) | **0.471** |
-| Last.fm listeners vs. Last.fm playcount | 0.990 |
+| Last.fm listeners vs. Last.fm playcount                   | 0.990           |
 
-<img width="593" height="435" alt="image" src="https://github.com/user-attachments/assets/b6e0fae7-ae3c-4ecb-b2c5-b1231dd60961" />
+<img alt="image" src="figures/q3_spotify_vs_lastfm.png" width="593" height="435">
 
 **Findings**
 
@@ -94,11 +92,11 @@ Last.fm returned top tags for only **231 tracks** (49 genres). These are mostly 
 
 We normalized genre names and tags (lowercase, punctuation removed) and measured three levels of agreement:
 
-| Agreement level | % of tracks |
-| --- | --- |
-| Spotify genre is the #1 Last.fm tag | 18.2% |
-| Spotify genre appears exactly in the tags | 48.9% |
-| Partial match (e.g., `alt-rock` ↔ `rock`) | 65.8% |
+| Agreement level                                | % of tracks |
+| ---------------------------------------------- | ----------- |
+| Spotify genre is the #1 Last.fm tag            | 18.2%       |
+| Spotify genre appears exactly in the tags      | 48.9%       |
+| Partial match (e.g., `alt-rock` ↔ `rock`) | 65.8%       |
 
 **Findings**
 

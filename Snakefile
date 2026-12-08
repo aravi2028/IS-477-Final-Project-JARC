@@ -2,7 +2,7 @@ NB = "jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1
 
 rule all:
     input:
-        "data/processed/cleaned_tracks.csv",
+        "results/analysis_results.json",
         "data/processed/quality/post_integration_quality.csv",
         "data/provenance.json"
 
@@ -40,11 +40,21 @@ rule parse_lastfm:
     output: "data/interim/lastfm_recordings.csv"
     shell: "python new_lastfm_parse.py"
 
+rule pre_integration_quality:
+    input:
+        "new_spotify_stratified_sample.csv",
+        "data/interim/musicbrainz_recordings.csv",
+        "data/interim/lastfm_recordings.csv",
+        "pre_integration_quality_assessment.ipynb"
+    output: "data/processed/quality/pre_integration_quality.csv"
+    shell: f"{NB} pre_integration_quality_assessment.ipynb"
+
 rule integrate:
     input:
         "new_spotify_stratified_sample.csv",
         "data/interim/musicbrainz_recordings.csv",
         "data/interim/lastfm_recordings.csv",
+        "data/processed/quality/pre_integration_quality.csv",
         "new_integration.py"
     output: "data/processed/integrated_tracks.csv", "data/processed/integrated.db"
     shell: "python new_integration.py"
@@ -63,11 +73,16 @@ rule clean:
     output: "data/processed/cleaned_tracks.csv"
     shell: f"{NB} data_cleaning.ipynb"
 
+rule analysis:
+    input: "data/processed/cleaned_tracks.csv", "analysis.py"
+    output:
+        "results/analysis_results.json",
+        "figures/q1_feature_correlations.png",
+        "figures/q2_model_r2.png",
+        "figures/q3_spotify_vs_lastfm.png"
+    shell: "python analysis.py"
+
 rule provenance:
-    input:
-        "data/processed/cleaned_tracks.csv",
-        "data/processed/quality/match_rates_by_genre.csv",
-        "data/processed/quality/post_integration_quality.csv",
-        "provenance.py"
+    input: "results/analysis_results.json", "provenance.py"
     output: "data/provenance.json"
     shell: "python provenance.py"
