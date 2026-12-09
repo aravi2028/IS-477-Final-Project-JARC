@@ -9,9 +9,8 @@ For our project, we want to look at how different features of songs on Spotify r
 | Team Member | Responsibility |
 | --- | --- |
 | Ankith Ravikumar | Licensing review, data integration and analysis |
-| Rohan Kare | Data acquisition, storage, linkage, and analysis |
-| Kevin Chen | Data cleaning, quality assessment, and workflow automation |
-| Jonah Miller | Data cleaning, extraction, and documentation |
+| Rohan Kare | Data acquisition, storage, linkage, documentation, and analysis |
+| Kevin Chen | Data cleaning, quality assessment, extraction, and workflow automation |
 
 ## Research Question
 
